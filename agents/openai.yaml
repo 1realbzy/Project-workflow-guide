@@ -1,0 +1,14 @@
+interface:
+  display_name: Project Workflow Guide
+  short_description: Choose and run the right project workflow
+  default_prompt: Use $guide-project-work to choose the right workflow for this project
+    and carry it through verification.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
