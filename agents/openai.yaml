@@ -1,8 +1,8 @@
 interface:
   display_name: Project Workflow Guide
   short_description: Choose and run the right project workflow
-  default_prompt: Use $guide-project-work to choose the right workflow for this project
-    and carry it through verification.
+  default_prompt: Use $guide-project-work to choose the right workflow for this project,
+    carry it through verification, and close with a handoff report.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

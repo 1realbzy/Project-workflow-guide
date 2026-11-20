@@ -1,5 +1,7 @@
 # Consequential workflows
 
+Use with the [Consequential checklist](checklists.md#consequential). For worked examples involving money and tool-driven refunds, see [Diagnosis and recovery](examples.md#diagnosis-and-recovery) and [Agentic systems and MCP](examples.md#agentic-systems-and-mcp).
+
 ## Authority and approval
 
 1. Establish the verified actor, task purpose, permitted action, resource and tenant, and expiry. Treat authentication, consent, role or delegation, and human approval as separate decisions. A record match, phone number, PIN, or OTP can establish only the fact that the relevant verification mechanism actually checks. Require authorization independently of the supplied identifier.

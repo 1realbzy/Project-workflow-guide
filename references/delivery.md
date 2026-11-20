@@ -1,5 +1,7 @@
 # Delivery workflows
 
+Each section has a matching worked example in [Worked examples](examples.md) and a verification checklist in [Verification checklists](checklists.md).
+
 ## Discovery and prototype
 
 1. Identify the intended user, their current workflow, the outcome, and the critical uncertainty. Inspect a representative example before selecting a design.
@@ -10,7 +12,7 @@
 
 1. Trace the supported entry point through the relevant UI, contracts, business logic, and persistence. Inspect tests and previous data or clients before changing behavior. On a new product, build a thin path through the first usable outcome.
 2. Reuse existing patterns. Keep access decisions and invariants on the trusted side of the boundary. Address compatibility, concurrent changes, and atomicity where they affect the outcome.
-3. Run the smallest relevant checks first, then the applicable build, integration, or end to end checks. Verify one real caller or user path and critical failure cases. Record evidence and any meaningful verification gap.
+3. Run the smallest relevant checks first, then the applicable build, integration, or end to end checks. Verify one real caller or user path and critical failure cases. Record evidence and any meaningful verification gap. Follow [Engineering practice](engineering.md) for branches, PRs, CI gates, test levels, and security scans.
 
 ## Diagnosis and recovery
 
