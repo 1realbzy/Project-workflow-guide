@@ -2,6 +2,10 @@
 
 Give an AI agent one starting point for choosing a project workflow and verifying the result. The guide covers discovery, software delivery, incident recovery, migrations, data and ML, research, and agentic systems with MCP. It scales verification to the consequences of the work and ends every task with a definition-of-done handoff report.
 
+## V2: adaptive execution harness
+
+The original workflow selection remains intact. The harness adds task contracts, dependency graphs, isolated parallel execution, independent checks, bounded retries, durable state and reviewed learning. It scales to the task and does not itself install runtime controls.
+
 ## Install
 
 The skill follows the [Agent Skills](https://agentskills.io) format. The folder name must stay `guide-project-work` to match the `name` in `SKILL.md`. Copy the whole folder into your agent's skills directory, then invoke it with `$guide-project-work` or let the agent pick it up from the description.
@@ -15,6 +19,7 @@ For agents that load instructions from files, start with [SKILL.md](SKILL.md) an
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Entry point: when to use, workflow and assurance tables, execute and verify steps |
+| [references/harness.md](references/harness.md) | Adaptive execution, verification, recovery and runtime enforcement |
 | [references/delivery.md](references/delivery.md) | The six delivery workflows |
 | [references/agentic.md](references/agentic.md) | Agentic systems and MCP: architecture, tool boundary, evaluation |
 | [references/consequential.md](references/consequential.md) | Approval, idempotency, action states, and domain conditions |

@@ -48,9 +48,13 @@ For a short worked example of each workflow, see [Worked examples](references/ex
 
 A synthetic prototype can use stub services and light checks. A demo connected to real records or live actions takes on the risks of those connections. Always keep the minimum safeguards that the environment, the organization, and the law require.
 
+## Select the execution harness
+
+For nontrivial work, apply [Adaptive execution harness](references/harness.md). Choose direct, sequential or task graph execution based on dependencies, available tools and consequences. Record a contract, bounded verification and recovery, and persistent checkpoints where useful. Parallelize only independent, isolated work. Treat unavailable enforcement as a limitation, not a successful control. The original assurance and consequential rules always apply.
+
 ## Execute and verify
 
 1. Use existing contracts, standards, and infrastructure first. Add a requirement only for an observed gap or a material risk. When behavior or requirements depend on a version, check the current official source. Keep official evidence, your own measurements, and reported claims apart. Follow [Engineering practice](references/engineering.md) for branches, commits, PRs, CI gates, tests, security scans, observability, docs, accessibility, and frontend or mobile work.
-2. Work in small increments. Each increment should leave a reviewable result plus evidence that it works. Test through the interface the real user or caller uses. Exercise representative failure and recovery paths where relevant. When something fails, investigate and keep going with authorized work until the outcome is established or a genuine blocker remains.
+2. Work in small increments. Each increment should leave a reviewable result plus evidence that it works. Test through the interface the real user or caller uses. Exercise representative failure and recovery paths where relevant. When something fails, investigate and follow the bounded correction and recovery rules in [Adaptive execution harness](references/harness.md).
 3. Keep action states precise. An accepted request, an executed action, and a confirmed downstream result are three different facts. For a write with an unclear outcome, keep the operation ID and check the system of record before repeating it. A successful tool response alone does not confirm a downstream outcome.
 4. Close with a [handoff report](references/handoff.md): what changed, how you verified it (with evidence), the state of each action, assumptions, open risks, and next steps. If someone will take over later, also record decisions, evidence, and open items in the project's existing place for them. Keep secrets, unneeded personal data, and private model reasoning out of all records.

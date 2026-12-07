@@ -11,6 +11,8 @@ Work is done when all of these are true:
 - Every action has a known state. Anything still "unknown" is listed with its lookup handle.
 - The next person can continue from this report without asking you.
 
+For graph execution, include the contract revision, node statuses and attempts, combined revision and integration evidence, budget or stop conditions reached, and any unavailable independent checks or enforcement. Unknown effects and unmet required gates prevent declaring the affected outcome complete.
+
 ## Template
 
 ```markdown
