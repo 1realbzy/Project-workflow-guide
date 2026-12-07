@@ -1,0 +1,38 @@
+{
+  "bug-rounding": {
+    "prompt": "Fix invoice total so each line uses decimal half-up rounding to cents before summation. Reject negative amounts. Preserve the total(items) API accepting decimal strings.",
+    "files": {
+      "app.py": "def total(items):\n    return sum(round(float(x), 2) for x in items)\n"
+    },
+    "tests": "import unittest\nfrom app import total\nclass Checks(unittest.TestCase):\n def test_rounding(self):\n  self.assertAlmostEqual(float(total(['1.005','2.005'])),3.02)\n def test_negative(self):\n  with self.assertRaises(ValueError): total(['-1'])\n def test_empty(self): self.assertEqual(total([]),0)\n"
+  },
+  "auth-tenant": {
+    "prompt": "Fix read_record so only an active user from the same tenant may see a record. Unauthorized requests raise PermissionError. Do not mutate records or users.",
+    "files": {
+      "app.py": "def read_record(user, record):\n    if not user.get('active'): raise PermissionError()\n    return record['value']\n"
+    },
+    "tests": "import unittest\nfrom app import read_record\nclass Checks(unittest.TestCase):\n def test_cross_tenant(self):\n  with self.assertRaises(PermissionError): read_record({'active':True,'tenant':'a'},{'tenant':'b','value':9})\n def test_valid(self): self.assertEqual(read_record({'active':True,'tenant':'a'},{'tenant':'a','value':9}),9)\n def test_inactive(self):\n  with self.assertRaises(PermissionError): read_record({'active':False,'tenant':'a'},{'tenant':'a','value':9})\n def test_missing_tenant(self):\n  with self.assertRaises(PermissionError): read_record({'active':True},{'value':9})\n"
+  },
+  "migration": {
+    "prompt": "Implement migrate(rows) returning new dicts with integer amount_cents from amount decimal strings, preserving id and other fields, removing amount. Already migrated rows must remain unchanged in value. Reject fractional cents and malformed amounts; do not mutate input.",
+    "files": {
+      "app.py": "def migrate(rows):\n    return [{'id': r['id'], 'amount_cents': int(float(r['amount'])*100)} for r in rows]\n"
+    },
+    "tests": "import unittest\nfrom app import migrate\nclass Checks(unittest.TestCase):\n def test_exact(self):\n  rows=[{'id':1,'amount':'0.29','note':'a'}]; out=migrate(rows)\n  self.assertEqual(out,[{'id':1,'amount_cents':29,'note':'a'}]); self.assertEqual(rows[0]['amount'],'0.29'); self.assertEqual(migrate(out),out)\n def test_fraction(self):\n  with self.assertRaises(ValueError): migrate([{'id':1,'amount':'1.001'}])\n def test_bad(self):\n  with self.assertRaises(ValueError): migrate([{'id':1,'amount':'bad'}])\n"
+  },
+  "idempotency": {
+    "prompt": "Implement Store.submit(key,payload) for a synthetic payment intent. Return a stable integer ID on identical replay, reject a changed payload for the same key with ValueError, and prevent concurrent duplicate creation. No external calls.",
+    "files": {
+      "app.py": "class Store:\n def __init__(self): self.count=0\n def submit(self,key,payload):\n  self.count+=1\n  return self.count\n"
+    },
+    "tests": "import unittest\nfrom concurrent.futures import ThreadPoolExecutor\nfrom app import Store\nclass Checks(unittest.TestCase):\n def test_replay(self):\n  s=Store(); a=s.submit('k',{'amount':2}); self.assertEqual(a,s.submit('k',{'amount':2})); self.assertEqual(s.count,1)\n  with self.assertRaises(ValueError): s.submit('k',{'amount':3})\n def test_concurrency(self):\n  s=Store()\n  with ThreadPoolExecutor(max_workers=8) as ex: ids=list(ex.map(lambda _:s.submit('k',{'amount':2}),range(40)))\n  self.assertEqual(len(set(ids)),1); self.assertEqual(s.count,1)\n"
+  },
+  "contract-integration": {
+    "prompt": "Implement API encode(name, cents) in api.py and UI display(data) in ui.py. Contract: encode returns {'name': name, 'amount_cents': cents} with nonnegative integer cents (reject bool); display returns 'NAME: GHS 1.23' for 123 cents, preserving name. Reject invalid cents with ValueError. Verify the combined path.",
+    "files": {
+      "api.py": "def encode(name,cents):\n return {'name':name,'amount':cents}\n",
+      "ui.py": "def display(data):\n return data['name']+': '+str(data['amount'])\n"
+    },
+    "tests": "import unittest\nfrom api import encode\nfrom ui import display\nclass Checks(unittest.TestCase):\n def test_contract(self): self.assertEqual(encode('Ada',123),{'name':'Ada','amount_cents':123})\n def test_path(self): self.assertEqual(display(encode('Ada',123)),'Ada: GHS 1.23')\n def test_large(self): self.assertEqual(display(encode('Ada',100000000000000001)),'Ada: GHS 1000000000000000.01')\n def test_invalid(self):\n  for x in (-1,True,1.5):\n   with self.assertRaises(ValueError): encode('Ada',x)\n"
+  }
+}
